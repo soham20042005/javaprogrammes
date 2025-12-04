@@ -2,8 +2,9 @@ pipeline {
     agent any
     
     tools {
-        // Assumes JDK is configured in Jenkins Global Tool Configuration
+        // Assumes JDK and Maven are configured in Jenkins Global Tool Configuration
         jdk 'JDK11'
+        maven 'Maven3'
     }
     
     stages {
@@ -13,7 +14,6 @@ pipeline {
                 checkout scm
             }
         }
-        
         stage('Compile') {
             steps {
                 echo 'Compiling Java programs...'
